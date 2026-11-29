@@ -1749,6 +1749,23 @@ x86_64</description>
   <tag>stable64</tag>
   <stars>3</stars>
  </package>
+ <package name="filecat64">
+  <title>FileCat 64 bit</title>
+  <url>https://github.com/benny-cz/FileCat</url>
+  <description>Open-source file manager with configurable multi-panel layouts and tabs. Built-in viewers let you inspect text, hexadecimal data, images, PDF, HTML and Markdown without leaving the application.&#13;
+&#13;
+Features include file search, file comparison, duplicate detection, batch renaming, archive browsing and remote connections over SFTP, FTP, FTPS and SMB.&#13;
+&#13;
+Available for Windows, Linux and macOS under the MIT license. This package installs the self-contained Windows x64 edition; a separate .NET installation is not required.
+x86_64</description>
+  <icon>https://raw.githubusercontent.com/benny-cz/scoop-bucket/main/assets/filecat-32.png</icon>
+  <license>edu.mit.web.MIT</license>
+  <category>Tools/File Managers</category>
+  <tag>stable64</tag>
+  <link href="https://github.com/benny-cz/FileCat/releases" rel="changelog"/>
+  <link href="https://raw.githubusercontent.com/benny-cz/FileCat/main/docs/screenshots/windows/ClassicDark.png" rel="screenshot"/>
+  <link href="https://github.com/benny-cz/FileCat/issues" rel="issues"/>
+ </package>
  <package name="filezilla64">
   <title>FileZilla Client 64 bit</title>
   <url>http://filezilla-project.org/</url>
@@ -28003,6 +28020,7 @@ call "%npackdih%\InstallMSI.bat" INSTALLDIR yes&#13;
   </dependency>
  </version>
 
+
  <version name="3.41.2" package="filezilla64">
   <important-file path="filezilla.exe" title="FileZilla Client"/>
   <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b File*') do set name=%%x&#13;
@@ -43965,6 +43983,12 @@ rmdir "%name%"&#13;
   <file path=".Npackd\Uninstall.bat">Imagine64.exe /dissocext</file>
   <url>http://www.nyam.pe.kr/dev/imagine/download/x64/Imagine_2.8.1_x64_Unicode.zip</url>
   <hash-sum type="SHA-256">fadb6045dd68c828d3f2909deca2bbb0b8566a96bc26837cf64ae1335f7fcc59</hash-sum>
+ </version>
+ <version name="2.8.2" package="kr.pe.nyam.Imagine64">
+  <important-file path="Imagine64.exe" title="Imagine"/>
+  <file path=".Npackd\Install.bat">Imagine64.exe /assocext</file>
+  <file path=".Npackd\Uninstall.bat">Imagine64.exe /dissocext</file>
+  <url>http://www.nyam.pe.kr/dev/imagine/download/x64/Imagine_2.8.2_x64_Unicode.zip</url>
  </version>
 
  <version name="2.9.4.2" package="krita64" type="one-file">
@@ -92310,6 +92334,19 @@ call "%nih%\Extract.bat" "%name%" "."&gt; .Npackd\Output.txt &amp;&amp; type .Np
    <variable>nih</variable>
   </dependency>
  </version>
+ <version name="9.2.1420" package="org.vim.Vim64">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b vim*') do set name=%%x&#13;
+call "%nih%\Extract.bat" "%name%" "."&gt; .Npackd\Output.txt &amp;&amp; type .Npackd\Output.txt&#13;
+if %errorlevel% neq 0 exit /b %errorlevel%&#13;
+&#13;
+for /f "delims=" %%x in ('dir /b vim*') do set name=%%x&#13;
+call "%nih%\Extract.bat" "%name%" "."&gt; .Npackd\Output.txt &amp;&amp; type .Npackd\Output.txt&#13;
+</file>
+  <url>https://github.com/vim/vim-win32-installer/releases/download/v9.2.1420/gvim_9.2.1420_x64.zip</url>
+  <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.19, 2)">
+   <variable>nih</variable>
+  </dependency>
+ </version>
 
  <version name="4.2.8.83876" package="org.virtualbox.virtualbox64" type="one-file">
   <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
@@ -110416,6 +110453,20 @@ if %err% neq 0 exit %err%&#13;
   <hash-sum type="SHA-256">b0876b4c06b4ec513b189ce8ab2dfed745bc24b6ef948ff73d86c34e877ad095</hash-sum>
  </version>
  <version name="2.16.60" package="winmerge64" type="one-file">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
+"%setup%" /SP- /VERYSILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /DIR="%CD%" /SAVEINF="%CD%\.Npackd\InnoSetupInfo.ini" /LOG="%CD%\.Npackd\InnoSetupInstall.log"&#13;
+set err=%errorlevel%&#13;
+type .Npackd\InnoSetupInstall.log&#13;
+if %err% neq 0 exit %err%&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%CD%\.Npackd\InnoSetupUninstall.log"&#13;
+set err=%errorlevel%&#13;
+type .Npackd\InnoSetupUninstall.log&#13;
+if %err% neq 0 exit %err%&#13;
+</file>
+  <url>https://sourceforge.net/projects/winmerge/files/stable/2.16.60/WinMerge-2.16.60-x64-Setup.exe</url>
+ </version>
+ <version name="2.16.60.2" package="winmerge64" type="one-file">
   <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
 "%setup%" /SP- /VERYSILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /DIR="%CD%" /SAVEINF="%CD%\.Npackd\InnoSetupInfo.ini" /LOG="%CD%\.Npackd\InnoSetupInstall.log"&#13;
 set err=%errorlevel%&#13;
