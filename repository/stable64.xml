@@ -3439,7 +3439,7 @@ x86_64</description>
   <license>org.gnu.GPLv2</license>
   <category>Text</category>
   <tag>stable64</tag>
-  <stars>20</stars>
+  <stars>19</stars>
   <link href="https://notepad-plus-plus.org/news/" rel="changelog"/>
  </package>
  <package name="nubasic64">
@@ -6500,6 +6500,14 @@ x86_64</description>
  </version>
 
 
+ <version name="5.30.2563" package="aimp64" type="one-file">
+  <file path=".Npackd\Install.bat">"%npackd_package_binary%" /SILENT /AUTO="%CD%\Prog"&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">Prog\Uninstall.exe /SILENT&#13;
+</file>
+  <url>https://aimp.ru/files/desktop/builds/aimp_5.30.2563_w64.exe</url>
+  <hash-sum type="SHA-256">2fbb4d951507393872ae4c2b81454f1b41b5a5ef95443f78b10e2d869e3a504a</hash-sum>
+ </version>
 
 
  <version name="8.9.6" package="allplayer" type="one-file">
@@ -92320,6 +92328,20 @@ call "%nih%\Extract.bat" "%name%" "."&gt; .Npackd\Output.txt &amp;&amp; type .Np
 </file>
   <url>https://github.com/vim/vim-win32-installer/releases/download/v9.2.1332/gvim_9.2.1332_x64.zip</url>
   <hash-sum type="SHA-256">3f51b15fb1ca97efcaeefd7e47711e31e391a48e0a3d87ab2a6d7e21cd81e955</hash-sum>
+  <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.19, 2)">
+   <variable>nih</variable>
+  </dependency>
+ </version>
+ <version name="9.2.1342" package="org.vim.Vim64">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b vim*') do set name=%%x&#13;
+call "%nih%\Extract.bat" "%name%" "."&gt; .Npackd\Output.txt &amp;&amp; type .Npackd\Output.txt&#13;
+if %errorlevel% neq 0 exit /b %errorlevel%&#13;
+&#13;
+for /f "delims=" %%x in ('dir /b vim*') do set name=%%x&#13;
+call "%nih%\Extract.bat" "%name%" "."&gt; .Npackd\Output.txt &amp;&amp; type .Npackd\Output.txt&#13;
+</file>
+  <url>https://github.com/vim/vim-win32-installer/releases/download/v9.2.1342/gvim_9.2.1342_x64.zip</url>
+  <hash-sum type="SHA-256">8cee561517be971a05893010202abda30b277064809dd0cee6b5f2a6ed829ce1</hash-sum>
   <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.19, 2)">
    <variable>nih</variable>
   </dependency>

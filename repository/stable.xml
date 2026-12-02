@@ -15286,6 +15286,14 @@ setup.exe &amp;&amp; del /f /q "%npackd_package_binary%"&#13;
   <url>https://github.com/tim-lebedkov/packages/releases/download/2022_06/aimp-5.2.2370-aimp_5.02.2370.exe</url>
   <hash-sum type="SHA-256">a1360cf1a251233ae116e82590dfb87d8217cf7364c6a8c32f9ba231017e5737</hash-sum>
  </version>
+ <version name="5.30.2563" package="aimp" type="one-file">
+  <file path=".Npackd\Install.bat">"%npackd_package_binary%" /SILENT /AUTO="%CD%\Prog"&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">Prog\Uninstall.exe /SILENT&#13;
+</file>
+  <url>https://aimp.ru/files/desktop/builds/aimp_5.30.2563_w32.exe</url>
+  <hash-sum type="SHA-256">be0225ac125025615af745318df6f3de11b617f429eb95570b6a256b06e69f45</hash-sum>
+ </version>
 
  <version name="4.8.5" package="akelpad" type="one-file">
   <important-file path="AkelPad.exe" title="AkelPad"/>
@@ -36816,6 +36824,7 @@ if %err% neq 0 exit %err%&#13;
   <file path=".Npackd\Uninstall.bat">call "%nih%\UninstallInnoSetup.bat" unins000.exe&#13;
 </file>
   <url>https://mirror.httrack.com/httrack-3.50.5.exe</url>
+  <hash-sum type="SHA-256">0948ee92f6348ef0921fcb5bd3cb53dbea17c47baacf4b961a0da4bd66293a60</hash-sum>
   <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
    <variable>nih</variable>
   </dependency>
@@ -37943,6 +37952,25 @@ if %err% neq 0 exit /b %err%&#13;
 </file>
   <url>https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.2/windowsdesktop-runtime-10.0.2-win-x86.exe</url>
   <hash-sum type="SHA-256">d298696af3d0ee4fd6a17d3a64a0351af58161139d2e89d90a8a40762d66a7f1</hash-sum>
+  <dependency package="com.microsoft.Windows" versions="[6.0.6002, 20)"/>
+ </version>
+ <version name="11" package="com.microsoft.DotNetRedistributable" type="one-file">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
+"%setup%" /norestart /q &gt; .Npackd\Output.txt &amp; type .Npackd\Output.txt &amp; del /f /q "%setup%"&#13;
+&#13;
+rem list of errors: http://msdn.microsoft.com/en-us/library/windows/desktop/aa368542(v=vs.85).aspx&#13;
+rem 3010=restart required&#13;
+if %errorlevel% equ 3010 exit /b 0&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">msiexec.exe /qn /norestart /Lime .Npackd\MSI.log /x{5F01B3C4-9BEC-465D-9C68-BB97D381FFAD}&#13;
+set err=%errorlevel%&#13;
+type .Npackd\MSI.log&#13;
+&#13;
+if %err% equ 3010 goto eof&#13;
+if %err% neq 0 exit /b %err%&#13;
+</file>
+  <url>https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.0/windowsdesktop-runtime-11.0.0-win-x86.exe</url>
+  <hash-sum type="SHA-256">ddae4213e840526ed58ef5a59288ffdbea1eb5f703de5f68e295ba528780b0fe</hash-sum>
   <dependency package="com.microsoft.Windows" versions="[6.0.6002, 20)"/>
  </version>
 
@@ -53021,6 +53049,17 @@ if %err% neq 0 exit %err%&#13;
    <variable>nih</variable>
   </dependency>
  </version>
+ <version name="2.35" package="conan" type="one-file">
+  <cmd-file path="conan\conan.exe"/>
+  <file path=".Npackd\Install.bat">"%nih%\InstallInnoSetup.bat"&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">"%nih%\UninstallInnoSetup.bat" unins000.exe</file>
+  <url>https://github.com/conan-io/conan/releases/download/2.35.0/conan-2.35.0-windows-i686-installer.exe</url>
+  <hash-sum type="SHA-256">69ab9b1528884a2f008447279d02110226136fa6965a2c0a46674efb193e0a22</hash-sum>
+  <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
+   <variable>nih</variable>
+  </dependency>
+ </version>
 
  <version name="1.46" package="copy-handler" type="one-file">
   <file path=".Npackd\Install.bat">"%nih%\InstallInnoSetup.bat"&#13;
@@ -59364,7 +59403,7 @@ verify</file>
   </dependency>
  </version>
 
- <version name="6.50" package="glary-utilities" type="one-file">
+ <version name="6.51" package="glary-utilities" type="one-file">
   <file path=".Npackd\Install.bat">"%npackd_package_binary%" /S /D=%CD% &amp;&amp; del /f /q "%npackd_package_binary%"&#13;
 </file>
   <file path=".Npackd\Uninstall.bat">Uninstaller.exe /S _?=%CD%&#13;
@@ -67659,6 +67698,20 @@ if %err% neq 0 exit %err%&#13;
   <url>https://www.heidisql.com/installers/HeidiSQL_12.22.0.7409_Setup.exe</url>
   <hash-sum type="SHA-256">8b53b178a2909ea79b50f05c3e540d2c595a0d138db96476bde22e2f1075f0e3</hash-sum>
  </version>
+ <version name="12.22.0.7412" package="heidisql" type="one-file">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
+"%setup%" /SP- /VERYSILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /DIR="%CD%" /SAVEINF="%CD%\.Npackd\InnoSetupInfo.ini" /LOG="%CD%\.Npackd\InnoSetupInstall.log" &amp;&amp; del /f /q "%setup%"&#13;
+set err=%errorlevel%&#13;
+type .Npackd\InnoSetupInstall.log&#13;
+if %err% neq 0 exit %err%</file>
+  <file path=".Npackd\Uninstall.bat">unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%CD%\.Npackd\InnoSetupUninstall.log"&#13;
+set err=%errorlevel%&#13;
+type .Npackd\InnoSetupUninstall.log&#13;
+if %err% neq 0 exit %err%&#13;
+</file>
+  <url>https://www.heidisql.com/installers/HeidiSQL_12.22.0.7412_Setup.exe</url>
+  <hash-sum type="SHA-256">d9f8b5b670ec54e26cabd2cfce6bc1cf631fb38272e34b11ad829796bf95c171</hash-sum>
+ </version>
  <version name="12.22.0.7417" package="heidisql" type="one-file">
   <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
 "%setup%" /SP- /VERYSILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /DIR="%CD%" /SAVEINF="%CD%\.Npackd\InnoSetupInfo.ini" /LOG="%CD%\.Npackd\InnoSetupInstall.log" &amp;&amp; del /f /q "%setup%"&#13;
@@ -67736,6 +67789,19 @@ type .Npackd\InnoSetupUninstall.log&#13;
 if %err% neq 0 exit %err%&#13;
 </file>
   <url>https://www.heidisql.com/installers/HeidiSQL_12.22.0.7442_Setup.exe</url>
+ </version>
+ <version name="12.22.0.7443" package="heidisql" type="one-file">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b *.exe') do set setup=%%x&#13;
+"%setup%" /SP- /VERYSILENT /SUPPRESSMSGBOXES /NOCANCEL /NORESTART /DIR="%CD%" /SAVEINF="%CD%\.Npackd\InnoSetupInfo.ini" /LOG="%CD%\.Npackd\InnoSetupInstall.log" &amp;&amp; del /f /q "%setup%"&#13;
+set err=%errorlevel%&#13;
+type .Npackd\InnoSetupInstall.log&#13;
+if %err% neq 0 exit %err%</file>
+  <file path=".Npackd\Uninstall.bat">unins000.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="%CD%\.Npackd\InnoSetupUninstall.log"&#13;
+set err=%errorlevel%&#13;
+type .Npackd\InnoSetupUninstall.log&#13;
+if %err% neq 0 exit %err%&#13;
+</file>
+  <url>https://www.heidisql.com/installers/HeidiSQL_12.22.0.7443_Setup.exe</url>
  </version>
 
  <version name="3.1" package="heob" type="one-file">
@@ -73366,6 +73432,17 @@ if %err% neq 0 exit %err%&#13;
 </file>
   <url>https://julialang-s3.julialang.org/bin/winnt/x64/1.8/julia-1.8.2-win64.exe</url>
   <hash-sum type="SHA-256">248af521126dcf25364abe9e6bb875df836da232b9408e49dcdbfe8105054557</hash-sum>
+  <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
+   <variable>nih</variable>
+  </dependency>
+ </version>
+ <version name="1.13.4" package="julia64" type="one-file">
+  <file path=".Npackd\Install.bat">call "%nih%\InstallInnoSetup.bat"&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">call "%nih%\UninstallInnoSetup.bat" unins000.exe&#13;
+</file>
+  <url>https://julialang-s3.julialang.org/bin/winnt/x64/1.13/julia-1.13.4-win64.exe</url>
+  <hash-sum type="SHA-256">3c8379cc34b51616b9d2b3014c75c57f14afd3ea940bf540cbdf9ae339224b58</hash-sum>
   <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
    <variable>nih</variable>
   </dependency>
@@ -95320,6 +95397,17 @@ if %err% neq 0 exit %err%&#13;
 </file>
   <url>https://sourceforge.net/projects/winscp/files/WinSCP/6.5.5/WinSCP-6.5.5-Setup.exe</url>
   <hash-sum type="SHA-256">8c223402d933df4430f2c6e3cad17ed1db17710abfd13d62acc707ea480a092f</hash-sum>
+  <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
+   <variable>nih</variable>
+  </dependency>
+ </version>
+ <version name="6.7.1" package="net.winscp.WinSCP" type="one-file">
+  <file path=".Npackd\Install.bat">call "%nih%\InstallInnoSetup.bat"&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">call "%nih%\UninstallInnoSetup.bat" unins000.exe&#13;
+</file>
+  <url>https://sourceforge.net/projects/winscp/files/WinSCP/6.7.1/WinSCP-6.7.1-Setup.exe</url>
+  <hash-sum type="SHA-256">95ea85587c30ac6dd0c4b8148e16971f7854a6eee9e68298bf007566ebbe7603</hash-sum>
   <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
    <variable>nih</variable>
   </dependency>
@@ -151266,6 +151354,18 @@ rmdir "%name%"&#13;
   <url>http://downloads.sourceforge.net/project/pycmd/pycmd/snapshots/PyCmd-20210310-w32.zip</url>
   <hash-sum type="SHA-256">4101c83884ad12351f773d33824bb79882cc54d2c0b3e886d4f136d4326b22e9</hash-sum>
  </version>
+ <version name="20230107" package="pycmd">
+  <file path=".Npackd\Install.bat">for /f "delims=" %%x in ('dir /b PyCmd*') do set name=%%x&#13;
+cd "%name%"&#13;
+for /f "delims=" %%a in ('dir /b') do (&#13;
+  move "%%a" ..&#13;
+)&#13;
+cd ..&#13;
+rmdir "%name%"&#13;
+</file>
+  <url>https://sourceforge.net/projects/pycmd/files/pycmd/20230107/PyCmd-20230107-w32.zip</url>
+  <hash-sum type="SHA-256">f39a71488df395593c2711809f176c8d6a097e4b34713b2522b9d100629a3b2d</hash-sum>
+ </version>
 
 
  <version name="3.23" package="qcad" type="one-file">
@@ -175837,6 +175937,13 @@ ZAP_2_8_0_windows-x32.exe -q -varfile "C:\Program Files\ZAP_64_bit\.Npackd\custo
   <file path=".Npackd\Uninstall.bat">uninstall.exe -q</file>
   <url>https://github.com/zaproxy/zaproxy/releases/download/v2.15.0/ZAP_2_15_0_windows-x32.exe</url>
   <hash-sum type="SHA-256">114953f29647a5e4e5774b338f2271d6149711e9222e0b92b11be3a35b812478</hash-sum>
+  <dependency package="com.oracle.JRE" versions="[1.8,2)"/>
+ </version>
+ <version name="2.17.1" package="zap" type="one-file">
+  <file path=".Npackd\customdir.varfile">sys.installationDir=C\:\\Program Files\\ZAP_64_bit</file>
+  <file path=".Npackd\Install.bat">"%npackd_package_binary%" -q -varfile "C:\Program Files\ZAP_64_bit\.Npackd\customdir.varfile"</file>
+  <file path=".Npackd\Uninstall.bat">uninstall.exe -q</file>
+  <url>https://github.com/zaproxy/zaproxy/releases/download/v2.17.1/ZAP_2_17_1_windows-x32.exe</url>
   <dependency package="com.oracle.JRE" versions="[1.8,2)"/>
  </version>
 
