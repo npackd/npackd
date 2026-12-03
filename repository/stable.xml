@@ -18027,6 +18027,10 @@ call "%nih%\ExtractDir.bat" "%name%"</file>
   <url>http://distfiles.audacious-media-player.org/audacious-4.6.1-win32.zip</url>
   <hash-sum type="SHA-256">deab5a781fc5508d824205d35d34d630f199c0aa864390b6bdb5bfec06b5daaf</hash-sum>
  </version>
+ <version name="4.6.2" package="audacious">
+  <important-file path="bin\audacious.exe" title="Audacious"/>
+  <url>http://distfiles.audacious-media-player.org/audacious-4.6.2-win32.zip</url>
+ </version>
 
  <version name="1.4.3" package="auryo" type="one-file">
   <file path=".Npackd\Install.bat">"%npackd_package_binary%" /S /D=%CD% &amp;&amp; del /f /q "%npackd_package_binary%"&#13;
@@ -36825,6 +36829,17 @@ if %err% neq 0 exit %err%&#13;
 </file>
   <url>https://mirror.httrack.com/httrack-3.50.5.exe</url>
   <hash-sum type="SHA-256">0948ee92f6348ef0921fcb5bd3cb53dbea17c47baacf4b961a0da4bd66293a60</hash-sum>
+  <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
+   <variable>nih</variable>
+  </dependency>
+ </version>
+ <version name="3.52" package="com.httrack.HTTrack" type="one-file">
+  <file path=".Npackd\Install.bat">call "%nih%\InstallInnoSetup.bat"&#13;
+</file>
+  <file path=".Npackd\Uninstall.bat">call "%nih%\UninstallInnoSetup.bat" unins000.exe&#13;
+</file>
+  <url>https://mirror.httrack.com/httrack-3.52.0.exe</url>
+  <hash-sum type="SHA-256">4b282a45522a8281d9236743981399869cc549844a81e53bceecb191f8b0e09b</hash-sum>
   <dependency package="com.googlecode.windows-package-manager.NpackdInstallerHelper" versions="[1.3, 2)">
    <variable>nih</variable>
   </dependency>
